@@ -51,7 +51,7 @@ export default function Login() {
         <div>
           <div className="badge-row">
             <span className="badge">Enterprise Security</span>
-            <span className="badge">JWT + Google OAuth + 2FA</span>
+            <span className="badge">JWT + Google/GitHub OAuth + 2FA</span>
             <span className="badge">Encrypted Vault</span>
           </div>
           <h1 className="hero-title" style={{ marginTop: '1rem' }}>
@@ -59,7 +59,7 @@ export default function Login() {
           </h1>
           <p className="hero-copy">
             A polished enterprise-style portal for secure uploads, integrity verification, role-based access,
-            and OAuth login with Google.
+            and OAuth login with Google or GitHub.
           </p>
         </div>
 
@@ -76,7 +76,7 @@ export default function Login() {
         <SectionHeader
           eyebrow="Welcome back"
           title={tempToken ? 'Two-factor verification' : 'Login to your workspace'}
-          description={tempToken ? 'Enter your authenticator code to finish signing in.' : 'Use your account credentials or continue with Google.'}
+          description={tempToken ? 'Enter your authenticator code to finish signing in.' : 'Use your account credentials or continue with Google or GitHub.'}
         />
 
         {!tempToken ? (
@@ -105,7 +105,8 @@ export default function Login() {
 
         {!tempToken && (
           <div className="stack mt">
-            <button type="button" onClick={() => oauthLogin('google')} className="secondary">Continue with Google</button>
+            <button type="button" onClick={() => { console.log('GitHub clicked'); oauthLogin('github'); }} className="secondary">Continue with GitHub</button>
+            <button type="button" onClick={() => { console.log('Google clicked'); oauthLogin('google'); }} className="secondary">Continue with Google</button>
             <div className="pill-row">
               <span className="pill info">Secure authentication</span>
               <span className="pill soft">Password hashed</span>
